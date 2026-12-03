@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: #0f172a;
+    min-height: 100vh;
+    width: auto;
+    overflow: hidden;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+}
+
+h1 {
+    color: rgb(226, 209, 209);
+}
+
+.sign-in-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.sign-in-form {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 400px;
+    min-width: 360px;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px;
+    background-color: transparent;
+    box-shadow: 0px 0px 20px 4px rgba(255, 255, 255, 0.6);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+}
+
+.no-frame {
+    box-shadow: none;
+}
+
+.sign-in-form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.sign-in-form label {
+    color: white;
+}
+
+input {
+    background-color: transparent;
+    height: 40px;
+    width: 280px;
+    border: 1px solid white;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    text-align: center;
+    transition: box-shadow 0.4s ease;
+    font-family: inherit;
+}
+
+input:hover {
+    box-shadow: 0px 0px 20px 2px rgb(255 255 255 / 0.4);
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0px 0px 20px 2px rgb(255 255 255 / 1);
+}
+
+/* Override browser autofill styling to keep dark background and white text */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: white;
+    -webkit-box-shadow: 0 0 0px 1000px #1c263d inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+button {
+    background-color: #EDE9FE;
+    color: black;
+    height: 40px;
+    width: 180px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-top: 40px;
+    transition: background-color 0.4s ease;
+    font-family: inherit;
+}
+
+button:hover {
+    background-color: #0bd7f6;
+    cursor: pointer;
+    box-shadow: 0px 0px 20px 2px rgb(255 255 255 / 1);
+}
+
+.is-hidden {
+    display: none;
+}
+
+.error-message {
+    color: rgb(255, 98, 98);
+}
+
+/* Validation shake animation and success message reveal */
+@keyframes shake-input {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-8px);
+    }
+    40% {
+        transform: translateX(8px);
+    }
+    60% {
+        transform: translateX(-5px);
+    }
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.input-shake {
+  animation: shake-input 0.40s ease-in-out both;
+}
+
+.success-message {
+    color: #F5F3FF;
+    font-size: 1.6rem;
+    text-align: center;
+    line-height: 2.4;
+}
+
+.is-visible {
+    animation: fadeIn 2s ease;
+}
+
+/* Blurred decorative background shapes behind the form */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.bubbles {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 80%;
+}
+
+.first-bubble {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background-color: #7C3AED;
+    transform: translate(160%, -90%);
+    filter: blur(50px);
+}
+
+.second-bubble {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background-color: #22d3ee;
+    transform: translate(300%, -300%);
+    filter: blur(90px);
+}
+
+footer {
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: auto;
+    width: 100%;
+}
