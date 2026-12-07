@@ -7,113 +7,147 @@
 body {
     display: flex;
     flex-direction: column;
-    background-color: #0f172a;
     min-height: 100vh;
-    width: auto;
-    overflow: hidden;
+    min-height: 100dvh;
+    background-color: #0f172a;
+    color: #ffffff;
     font-family: "Plus Jakarta Sans", sans-serif;
+    overflow-x: clip;
 }
 
 header {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 80px;
+    padding: 36px 20px 16px;
+    text-align: center;
 }
 
 h1 {
     color: rgb(226, 209, 209);
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+main {
+    display: flex;
+    position: relative;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 20px 40px;
 }
 
 .sign-in-wrapper {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 70vh;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    margin: 0 auto;
 }
 
 .sign-in-form {
-    position: relative;
-    z-index: 1;
     display: flex;
-    min-height: 400px;
-    min-width: 360px;
-    justify-content: center;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 40px;
-    background-color: transparent;
-    box-shadow: 0px 0px 20px 4px rgba(255, 255, 255, 0.6);
-    border: 1px solid transparent;
-    border-radius: 6px;
-    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    min-height: 360px;
+    min-width: 0;
+    gap: 16px;
+    padding: 28px 20px;
+    background-color: rgba(15, 23, 42, 0.45);
+    box-shadow: 0 0 24px 2px rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
 }
 
 .no-frame {
     box-shadow: none;
+    border-color: transparent;
+    background-color: transparent;
+    backdrop-filter: none;
 }
 
 .sign-in-form-field {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    min-width: 0;
     gap: 6px;
 }
 
 .sign-in-form label {
-    color: white;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
 input {
-    background-color: transparent;
-    height: 40px;
-    width: 280px;
-    border: 1px solid white;
-    color: white;
-    border-radius: 6px;
-    font-size: 16px;
-    text-align: center;
-    transition: box-shadow 0.4s ease;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    min-width: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: left;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
     font-family: inherit;
 }
 
+input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
 input:hover {
-    box-shadow: 0px 0px 20px 2px rgb(255 255 255 / 0.4);
+    border-color: #ffffff;
+    box-shadow: 0 0 16px 1px rgba(255, 255, 255, 0.3);
 }
 
 input:focus {
     outline: none;
-    box-shadow: 0px 0px 20px 2px rgb(255 255 255 / 1);
+    border-color: #22d3ee;
+    box-shadow: 0 0 18px 2px rgba(34, 211, 238, 0.35);
 }
 
 /* Override browser autofill styling to keep dark background and white text */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-    -webkit-text-fill-color: white;
-    -webkit-box-shadow: 0 0 0px 1000px #1c263d inset;
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #1c263d inset;
     transition: background-color 5000s ease-in-out 0s;
 }
 
 button {
+    width: 100%;
+    height: 44px;
+    margin-top: 16px;
     background-color: #EDE9FE;
-    color: black;
-    height: 40px;
-    width: 180px;
+    color: #0f172a;
+    font-weight: 600;
     border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    margin-top: 40px;
-    transition: background-color 0.4s ease;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
     font-family: inherit;
 }
 
 button:hover {
-    background-color: #0bd7f6;
+    background-color: #22d3ee;
+    color: #0f172a;
     cursor: pointer;
-    box-shadow: 0px 0px 20px 2px rgb(255 255 255 / 1);
+    box-shadow: 0 0 20px 2px rgba(34, 211, 238, 0.45);
+}
+
+button:active {
+    transform: translateY(1px);
 }
 
 .is-hidden {
@@ -121,10 +155,11 @@ button:hover {
 }
 
 .error-message {
-    color: rgb(255, 98, 98);
+    color: rgb(255, 110, 110);
+    font-size: 0.875rem;
+    min-height: 1.1em;
 }
 
-/* Validation shake animation and success message reveal */
 @keyframes shake-input {
     0%, 100% {
         transform: translateX(0);
@@ -144,25 +179,24 @@ button:hover {
 }
 
 .input-shake {
-  animation: shake-input 0.40s ease-in-out both;
+    animation: shake-input 0.4s ease-in-out both;
 }
 
 .success-message {
     color: #F5F3FF;
-    font-size: 1.6rem;
+    font-size: 1.25rem;
     text-align: center;
-    line-height: 2.4;
+    line-height: 1.6;
 }
 
 .is-visible {
-    animation: fadeIn 2s ease;
+    animation: fadeIn 0.8s ease;
 }
 
-/* Blurred decorative background shapes behind the form */
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(-40px);
+        transform: translateY(-16px);
     }
     to {
         transform: translateY(0);
@@ -172,33 +206,155 @@ button:hover {
 
 .bubbles {
     position: absolute;
+    inset: 0;
     pointer-events: none;
     z-index: 0;
-    opacity: 80%;
+    opacity: 0.78;
+}
+
+.first-bubble,
+.second-bubble {
+    position: absolute;
+    border-radius: 50%;
+    left: 50%;
 }
 
 .first-bubble {
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
+    width: 220px;
+    height: 220px;
+    bottom: 6%;
     background-color: #7C3AED;
-    transform: translate(160%, -90%);
-    filter: blur(50px);
+    transform: translate(-160px, 0);
+    filter: blur(55px);
 }
 
 .second-bubble {
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    top: 10%;
     background-color: #22d3ee;
-    transform: translate(300%, -300%);
-    filter: blur(90px);
+    transform: translate(10px, 0);
+    filter: blur(80px);
 }
 
 footer {
-    color: white;
-    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
     text-align: center;
-    margin-top: auto;
+    padding: 20px 16px;
     width: 100%;
+}
+
+/* Tablet and laptop (768px+) */
+@media (min-width: 768px) {
+    header {
+        padding-top: 56px;
+    }
+
+    h1 {
+        font-size: 2.35rem;
+    }
+
+    .sign-in-wrapper {
+        max-width: 500px;
+    }
+
+    .sign-in-form {
+        min-height: 400px;
+        padding: 42px 24px;
+        gap: 18px;
+    }
+
+    .sign-in-form label {
+        font-size: 1rem;
+    }
+
+    input {
+        height: 46px;
+        font-size: 1.05rem;
+    }
+
+    button {
+        width: 230px;
+        height: 46px;
+        align-self: center;
+        font-size: 1.05rem;
+    }
+
+    .first-bubble {
+        width: 290px;
+        height: 290px;
+        bottom: 8%;
+        transform: translate(-265px, 0);
+    }
+
+    .second-bubble {
+        width: 270px;
+        height: 270px;
+        top: 12%;
+        transform: translate(55px, 0);
+    }
+
+    .success-message {
+        font-size: 1.5rem;
+        line-height: 1.4;
+    }
+}
+
+/* Wide desktop/external monitors (1280px+) */
+@media (min-width: 1280px) {
+    header {
+        padding-top: 76px;
+    }
+
+    h1 {
+        font-size: 2.85rem;
+    }
+
+    .sign-in-wrapper {
+        max-width: 580px;
+    }
+
+    .sign-in-form {
+        min-height: 450px;
+        padding: 52px 28px;
+        gap: 22px;
+        border-radius: 14px;
+    }
+
+    .sign-in-form label {
+        font-size: 1.1rem;
+    }
+
+    input {
+        height: 52px;
+        padding: 0 18px;
+        font-size: 1.1rem;
+    }
+
+    button {
+        width: 260px;
+        height: 50px;
+        margin-top: 20px;
+        font-size: 1.1rem;
+    }
+
+    .first-bubble {
+        width: 360px;
+        height: 360px;
+        bottom: 10%;
+        transform: translate(-340px, 0);
+    }
+
+    .second-bubble {
+        width: 340px;
+        height: 340px;
+        top: 14%;
+        transform: translate(95px, 0);
+    }
+
+    .success-message {
+        font-size: 1.8rem;
+        white-space: nowrap;
+    }
 }
