@@ -1,6 +1,6 @@
 // DOM elements for form, validation messages, and submission state
 const heading = document.querySelector("h1");
-const signInForm = document.querySelector(".sign-in-form");
+const signUpForm = document.querySelector(".sign-up-form");
 const userNameInput = document.getElementById("name");
 const userEmailInput = document.getElementById("email");
 const nameError = document.getElementById("name-error");
@@ -9,7 +9,7 @@ const successMessage = document.getElementById("success-message");
 const submitButton = document.querySelector("button[type='submit']");
 const formInputFields = [userNameInput, userEmailInput, document.querySelector("label[for='name']"), document.querySelector("label[for='email']")];
 
-signInForm.addEventListener("submit", (event) => {
+signUpForm.addEventListener("submit", (event) => {
     event.preventDefault();
     // Clear previous feedback before validating    
     const userName = userNameInput.value.trim();
@@ -44,10 +44,10 @@ signInForm.addEventListener("submit", (event) => {
     }
     // Switch form to success state
     successMessage.textContent = `Great, ${userName}! \n Updates are heading to your inbox soon :)`;
-    signInForm.reset();
+    signUpForm.reset();
     submitButton.classList.add("is-hidden");
     formInputFields.forEach((input) => input.classList.add("is-hidden"));
-    signInForm.classList.add("no-frame");
+    signUpForm.classList.add("no-frame");
     heading.classList.add("is-hidden");
     successMessage.classList.add("is-visible");
 });
