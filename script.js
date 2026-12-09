@@ -43,7 +43,7 @@ signInForm.addEventListener("submit", (event) => {
         return;
     }
     // Switch form to success state
-    successMessage.innerHTML = `Great, ${userName}! <br> Fresh updates are heading to your inbox soon :)`;
+    successMessage.textContent = `Great, ${userName}! \n Updates are heading to your inbox soon :)`;
     signInForm.reset();
     submitButton.classList.add("is-hidden");
     formInputFields.forEach((input) => input.classList.add("is-hidden"));
